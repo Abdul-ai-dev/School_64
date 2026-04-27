@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мектеп №64 — Актобе</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1A4EBF;
+  --blue-dark: #0D2E8A;
+  --sky: #4DC8F5;
+  --sky-light: #C8EDFF;
+  --gold: #F5A623;
+  --gold-dark: #D4881A;
+  --green: #4CAF50;
+  --pink: #FF6B9D;
+  --white: #FFFFFF;
+  --cream: #FFFBF0;
+  --text: #1a1a2e;
+  --text-light: #5a5a7a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23F5A623' opacity='0.7'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* ══ LANGUAGE SWITCHER ══ */
+.lang-bar {
+  background: var(--blue-dark);
+  padding: 8px 32px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+}
+.lang-btn {
+  background: none;
+  border: 2px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.6);
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 5px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.lang-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--blue-dark);
+}
+.lang-btn:hover:not(.active) {
+  border-color: rgba(255,255,255,.7);
+  color: white;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: fixed;
+  top: 36px; left: 0; right: 0;
+  z-index: 190;
+  background: white;
+  box-shadow: 0 4px 30px rgba(26,78,191,.12);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-badge {
+  width: 48px; height: 48px;
+  background: var(--blue);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  color: white;
+  box-shadow: 0 4px 14px rgba(26,78,191,.35);
+}
+.nav-logo-text { display: flex; flex-direction: column; }
+.nav-logo-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 18px;
+  color: var(--blue);
+  line-height: 1;
+}
+.nav-logo-sub {
+  font-size: 10px;
+  color: var(--text-light);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all .2s;
+}
+.nav-links a:hover {
+  background: var(--sky-light);
+  color: var(--blue);
+}
+.nav-cta {
+  background: var(--gold);
+  color: var(--blue-dark) !important;
+  border-radius: 100px !important;
+  padding: 10px 24px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(245,166,35,.4);
+  transition: transform .2s, box-shadow .2s !important;
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245,166,35,.5) !important;
+  background: var(--gold) !important;
+}
+@media(max-width:700px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+}
+
+/* ══ HERO ══ */
+.hero {
+  margin-top: 104px;
+  min-height: calc(100vh - 104px);
+  background: linear-gradient(160deg, #e8f4ff 0%, #c8edff 40%, #a8d8ff 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 60px 60px 0;
+}
+
+/* Sky decorations */
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 100px;
+  opacity: .9;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.c1 { width: 180px; height: 60px; top: 12%; left: -30px; animation: float1 8s ease-in-out infinite; }
+.c1::before { width: 80px; height: 80px; top: -40px; left: 20px; }
+.c1::after { width: 60px; height: 60px; top: -28px; left: 70px; }
+.c2 { width: 220px; height: 70px; top: 8%; right: 10%; animation: float2 10s ease-in-out infinite; }
+.c2::before { width: 90px; height: 90px; top: -45px; left: 30px; }
+.c2::after { width: 70px; height: 70px; top: -35px; left: 100px; }
+.c3 { width: 140px; height: 50px; top: 35%; right: 3%; animation: float1 7s ease-in-out infinite 2s; }
+.c3::before { width: 60px; height: 60px; top: -30px; left: 15px; }
+.c3::after { width: 50px; height: 50px; top: -24px; left: 60px; }
+
+@keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+@keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-22px)} }
+
+.star {
+  position: absolute;
+  font-size: 24px;
+  animation: spin-star 6s linear infinite;
+}
+.star:nth-child(1) { top: 20%; right: 35%; font-size: 18px; animation-delay: 0s; }
+.star:nth-child(2) { top: 55%; right: 22%; font-size: 14px; animation-delay: 1s; }
+.star:nth-child(3) { top: 15%; left: 35%; font-size: 20px; animation-delay: 2s; }
+@keyframes spin-star { 0%{transform:rotate(0) scale(1)} 50%{transform:rotate(180deg) scale(1.3)} 100%{transform:rotate(360deg) scale(1)} }
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 580px;
+  animation: heroIn .9s ease both;
+}
+@keyframes heroIn { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 100px;
+  box-shadow: 0 4px 20px rgba(26,78,191,.15);
+  margin-bottom: 24px;
+}
+.hero-tag::before { content: '🎓'; font-size: 16px; }
+
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.1;
+  color: var(--blue-dark);
+  margin-bottom: 20px;
+}
+.hero h1 .highlight {
+  color: var(--gold);
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  opacity: .4;
+}
+.hero p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-light);
+  margin-bottom: 36px;
+  max-width: 460px;
+}
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  box-shadow: 0 8px 30px rgba(26,78,191,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-hero:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(26,78,191,.45); }
+.btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: var(--blue);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border-radius: 100px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  transition: transform .2s;
+}
+.btn-hero-outline:hover { transform: translateY(-3px); }
+
+.hero-image {
+  position: absolute;
+  right: -20px;
+  bottom: 0;
+  height: 90%;
+  max-height: 600px;
+  z-index: 5;
+  animation: heroImgIn 1s .3s ease both;
+}
+@keyframes heroImgIn { from{opacity:0;transform:translateX(40px) translateY(20px)} to{opacity:1;transform:translateX(0) translateY(0)} }
+
+/* Wave bottom */
+.wave-bottom {
+  position: absolute;
+  bottom: -1px;
+  left: 0; right: 0;
+}
+
+/* ══ STATS WAVE ══ */
+.stats-section {
+  background: var(--blue);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 80px);
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(36px, 5vw, 54px);
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ══ ABOUT ══ */
+.about-section {
+  padding: 100px 60px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+.about-section::before {
+  content: '🌍';
+  position: absolute;
+  font-size: 120px;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .06;
+}
+
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media(max-width:800px){ .about-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+.about-photos {
+  position: relative;
+  height: 480px;
+}
+.photo-card {
+  position: absolute;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(26,78,191,.18);
+  border: 5px solid white;
+}
+.photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc1 { width: 65%; height: 68%; top: 0; left: 0; z-index: 2; animation: float1 7s ease-in-out infinite; }
+.pc2 { width: 50%; height: 55%; bottom: 0; right: 0; z-index: 3; animation: float2 9s ease-in-out infinite 1s; }
+.photo-badge {
+  position: absolute;
+  top: 28%;
+  right: 2%;
+  background: var(--gold);
+  color: var(--blue-dark);
+  font-family: 'Fredoka One', cursive;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  z-index: 10;
+  box-shadow: 0 6px 20px rgba(245,166,35,.4);
+  animation: bounce-badge 2s ease-in-out infinite;
+}
+@keyframes bounce-badge { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-8px) rotate(3deg)} }
+
+.about-text .section-eyebrow {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.about-text h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 3.5vw, 46px);
+  color: var(--blue-dark);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.about-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.feature-card {
+  background: var(--sky-light);
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform .2s, box-shadow .2s;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(77,200,245,.25); }
+.feature-icon { font-size: 28px; margin-bottom: 8px; }
+.feature-card strong { display: block; font-size: 13px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+.feature-card span { font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+/* ══ CLASSES / PHOTOS SECTION ══ */
+.classes-section {
+  padding: 0 0 100px;
+  position: relative;
+}
+.wave-top-blue {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.classes-bg {
+  background: var(--blue);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.classes-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.classes-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+.classes-header .eyebrow {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.classes-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 4vw, 52px);
+  color: white;
+  line-height: 1.15;
+}
+
+.photo-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+@media(max-width:800px){ .photo-cards-grid { grid-template-columns: 1fr; } }
+
+.pcard {
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  transition: transform .3s, box-shadow .3s;
+}
+.pcard:hover { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+.pcard-img {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+.pcard-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.pcard:hover .pcard-img img { transform: scale(1.08); }
+.pcard-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 100px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.pcard-body { padding: 24px; }
+.pcard-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.pcard-meta span { display: flex; align-items: center; gap: 5px; }
+.pcard-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--blue-dark);
+  margin-bottom: 10px;
+}
+.pcard-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-card:hover { background: var(--blue-dark); transform: translateX(4px); }
+
+/* ══ DIRECTOR ══ */
+.director-section {
+  padding: 100px 60px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+.director-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+}
+@media(max-width:800px){ .director-inner { grid-template-columns: 1fr; } }
+
+.director-photo-wrap {
+  position: relative;
+}
+.director-photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: linear-gradient(135deg, var(--sky-light), var(--sky));
+  border-radius: 32px;
+  z-index: 0;
+}
+.director-photo {
+  position: relative;
+  z-index: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(26,78,191,.2);
+}
+.director-photo img { width: 100%; display: block; }
+.director-stars {
+  position: absolute;
+  top: -20px; right: -20px;
+  background: var(--gold);
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  z-index: 5;
+  box-shadow: 0 8px 24px rgba(245,166,35,.5);
+  animation: bounce-badge 3s ease-in-out infinite;
+}
+
+.director-content .eyebrow {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.director-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(24px, 3vw, 40px);
+  color: var(--blue-dark);
+  margin-bottom: 6px;
+}
+.director-role {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.director-quote {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-light);
+  border-left: 4px solid var(--gold);
+  padding-left: 20px;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+.reception-box {
+  background: linear-gradient(135deg, var(--sky-light), #e0f4ff);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.reception-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.reception-row .icon { font-size: 20px; }
+.reception-row strong { color: var(--blue); }
+
+/* ══ GALLERY ══ */
+.gallery-section {
+  padding: 100px 60px;
+  background: var(--cream);
+}
+.gallery-header {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+.section-eyebrow-centered {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.section-title-centered {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 4vw, 52px);
+  color: var(--blue-dark);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.gallery-mosaic {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 16px;
+}
+.gitem {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gitem img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.gitem:hover img { transform: scale(1.07); }
+.g1 { grid-column: 1/6; grid-row: 1/2; }
+.g2 { grid-column: 6/9; grid-row: 1/2; }
+.g3 { grid-column: 9/13; grid-row: 1/2; }
+.g4 { grid-column: 1/5; grid-row: 2/3; }
+.g5 { grid-column: 5/9; grid-row: 2/3; }
+.g6 { grid-column: 9/13; grid-row: 2/3; }
+
+.gitem-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,46,138,.75) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity .3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+.gitem:hover .gitem-overlay { opacity: 1; }
+.gitem-label {
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media(max-width:800px){
+  .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .g1,.g2,.g3,.g4,.g5,.g6 { grid-column: auto; grid-row: auto; }
+}
+
+/* ══ UNIFORM ══ */
+.uniform-section {
+  padding: 0;
+  background: white;
+}
+.uniform-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media(max-width:800px){ .uniform-inner { grid-template-columns: 1fr; } }
+
+.uniform-photo {
+  min-height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+.uniform-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.uniform-text {
+  padding: 80px 60px;
+  background: linear-gradient(135deg, #0D2E8A, #1A4EBF);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+.uniform-text .eyebrow {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.uniform-text h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 3vw, 44px);
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.uniform-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.75);
+  margin-bottom: 16px;
+}
+.uniform-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.chip {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 100px;
+}
+
+/* ══ CONTACT ══ */
+.contact-section {
+  padding: 100px 60px;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.contact-section::before {
+  content: '✏️';
+  position: absolute;
+  font-size: 200px;
+  right: -40px;
+  bottom: -40px;
+  opacity: .04;
+  transform: rotate(-15deg);
+}
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+@media(max-width:900px){ .contact-cards { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:500px){ .contact-cards { grid-template-columns: 1fr; } }
+
+.ccard {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(26,78,191,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.ccard:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,78,191,.15); }
+.ccard-icon { font-size: 40px; margin-bottom: 16px; }
+.ccard-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+.ccard-value {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px;
+  color: var(--blue);
+  line-height: 1.4;
+}
+.ccard-value.gold { color: var(--gold-dark); }
+
+/* ══ SECURITY BAND ══ */
+.security-section {
+  background: linear-gradient(135deg, var(--sky-light), #e0f8ff);
+  padding: 80px 60px;
+}
+.security-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+@media(max-width:800px){ .security-inner { grid-template-columns: 1fr; } }
+.security-photo {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(26,78,191,.15);
+}
+.security-photo img { width: 100%; display: block; }
+.security-text .eyebrow {
+  font-family: 'Fredoka One', cursive;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+.security-text h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(24px, 3vw, 40px);
+  color: var(--blue-dark);
+  margin-bottom: 16px;
+}
+.security-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--blue-dark);
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  font-weight: 600;
+}
+footer span { color: var(--gold); }
+
+/* ══ SCROLL REVEAL ══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+
+/* Floating emoji decorations */
+.float-emoji {
+  position: absolute;
+  font-size: 36px;
+  pointer-events: none;
+  animation: float1 6s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+  <button class="lang-btn" onclick="setLang('kz')">KZ</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-badge">64</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-title" data-ru="Школа №64" data-kz="Мектеп №64">Школа №64</span>
+      <span class="nav-logo-sub" data-ru="им. У.Кулымбетова · Актобе" data-kz="У.Күлімбетов атындағы · Ақтөбе">им. У.Кулымбетова · Актобе</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about" data-ru="О школе" data-kz="Мектеп туралы">О школе</a>
+    <a href="#gallery" data-ru="Галерея" data-kz="Галерея">Галерея</a>
+    <a href="#director" data-ru="Директор" data-kz="Директор">Директор</a>
+    <a href="#contact" data-ru="Контакты" data-kz="Байланыс">Контакты</a>
+    <a href="tel:+77132730406" class="nav-cta" data-ru="📞 Позвонить" data-kz="📞 Қоңырау шалу">📞 Позвонить</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!-- clouds -->
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <span class="star">⭐</span>
+  <span class="star">✨</span>
+  <span class="star">🌟</span>
+
+  <div class="hero-content">
+    <div class="hero-tag" data-ru="Актобе · м-н Алтын Орда" data-kz="Ақтөбе · Алтын Орда">Актобе · м-н Алтын Орда</div>
+    <h1>
+      <span data-ru="Лучшая школа" data-kz="Ең үздік мектеп">Лучшая школа</span><br>
+      <span class="highlight" data-ru="Актобе" data-kz="Ақтөбе">Актобе</span>
+    </h1>
+    <p data-ru="ГКУ «Школа №64 им. У.Кулымбетова» — место где каждый ребёнок раскрывает свой потенциал, учится мечтать и достигать."
+       data-kz="«У.Күлімбетов атындағы №64 мектебі» — әрбір баланың өз әлеуетін ашатын, арман етіп, жетістікке жететін орны.">
+      ГКУ «Школа №64 им. У.Кулымбетова» — место где каждый ребёнок раскрывает свой потенциал, учится мечтать и достигать.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-hero" data-ru="🎓 Записаться сейчас" data-kz="🎓 Қазір жазылу">🎓 Записаться сейчас</a>
+      <a href="#about" class="btn-hero-outline" data-ru="Узнать больше →" data-kz="Көбірек біл →">Узнать больше →</a>
+    </div>
+  </div>
+
+  <img class="hero-image" src="1.jpg" alt="Школа №64"
+    style="border-radius:32px 0 0 0; opacity:.92; object-fit:cover; width:46%;"
+    onerror="this.style.display='none'">
+
+  <!-- Wave -->
+  <div class="wave-bottom">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,60 C360,90 1080,20 1440,60 L1440,80 L0,80 Z" fill="#1A4EBF"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item reveal">
+    <div class="stat-num">68</div>
+    <div class="stat-label" data-ru="Отзывов" data-kz="Пікір">Отзывов</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">3</div>
+    <div class="stat-label" data-ru="Этажа" data-kz="Қабат">Этажа</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">1–11</div>
+    <div class="stat-label" data-ru="Классы" data-kz="Сыныптар">Классы</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">8:00</div>
+    <div class="stat-label" data-ru="Начало занятий" data-kz="Сабақ басталуы">Начало занятий</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-photos reveal">
+      <div class="photo-card pc1">
+        <img src="1.jpg" alt="Линейка" onerror="this.style.background='#4DC8F5'">
+      </div>
+      <div class="photo-card pc2">
+        <img src="2.jpg" alt="Класс" onerror="this.style.background='#1A4EBF'">
+      </div>
+      <div class="photo-badge">🏆 Лучшая школа!</div>
+    </div>
+
+    <div class="about-text reveal reveal-delay-1">
+      <div class="section-eyebrow" data-ru="О нас" data-kz="Біз туралы">О нас</div>
+      <h2 data-ru="Магическое место где рождаются будущие лидеры" data-kz="Болашақ көшбасшылар туатын сиқырлы орын">Магическое место где рождаются будущие лидеры</h2>
+      <p data-ru="Школа №64 — одна из ведущих школ Актобе. Современные классы, опытные учителя, насыщенная жизнь. Мы готовим детей к будущему с любовью и заботой."
+         data-kz="№64 мектебі — Ақтөбенің жетекші мектептерінің бірі. Заманауи сыныптар, тәжірибелі мұғалімдер, мазмұнды өмір. Біз балаларды болашаққа сүйіспеншілік пен қамқорлықпен дайындаймыз.">
+        Школа №64 — одна из ведущих школ Актобе. Современные классы, опытные учителя, насыщенная жизнь. Мы готовим детей к будущему с любовью и заботой.
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <strong data-ru="Полное среднее" data-kz="Толық орта білім">Полное среднее</strong>
+          <span data-ru="1–11 классы по государственной программе" data-kz="Мемлекеттік бағдарлама бойынша 1–11 сыныптар">1–11 классы по государственной программе</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏛️</div>
+          <strong data-ru="Современные залы" data-kz="Заманауи залдар">Современные залы</strong>
+          <span data-ru="Актовый зал, лаборатории, спорткомплекс" data-kz="Актовый зал, зертханалар, спорт кешені">Актовый зал, лаборатории, спорткомплекс</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🇰🇿</div>
+          <strong data-ru="Казахстанские ценности" data-kz="Қазақстандық құндылықтар">Казахстанские ценности</strong>
+          <span data-ru="Гимн, патриотизм, национальные традиции" data-kz="Ән ұран, патриотизм, ұлттық дәстүрлер">Гимн, патриотизм, национальные традиции</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <strong data-ru="Безопасная среда" data-kz="Қауіпсіз орта">Безопасная среда</strong>
+          <span data-ru="СКУД-система, турникеты, охрана 24/7" data-kz="СКУД-жүйе, турникеттер, күзет 24/7">СКУД-система, турникеты, охрана 24/7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES / PHOTO CARDS -->
+<section class="classes-section" id="classes">
+  <div class="wave-top-blue">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,20 C360,-10 1080,60 1440,20 L1440,0 L0,0 Z" fill="white"/>
+      <path d="M0,20 C360,-10 1080,60 1440,20 L1440,80 L0,80 Z" fill="#1A4EBF"/>
+    </svg>
+  </div>
+  <div class="classes-bg">
+    <!-- stars -->
+    <span style="position:absolute;top:10%;left:5%;font-size:30px;animation:spin-star 5s linear infinite;z-index:1">⭐</span>
+    <span style="position:absolute;top:60%;right:4%;font-size:20px;animation:spin-star 7s linear infinite 2s;z-index:1">✨</span>
+    <span style="position:absolute;bottom:15%;left:45%;font-size:24px;animation:spin-star 6s linear infinite 1s;z-index:1">🌟</span>
+
+    <div class="classes-header">
+      <div class="eyebrow" data-ru="Наша жизнь" data-kz="Біздің өміріміз">Наша жизнь</div>
+      <h2 data-ru="Счастливые школьные воспоминания начинаются здесь" data-kz="Бақытты мектеп естеліктері осы жерден басталады">Счастливые школьные воспоминания начинаются здесь</h2>
+    </div>
+
+    <div class="photo-cards-grid">
+      <div class="pcard reveal">
+        <div class="pcard-img">
+          <img src="3.jpg" alt="Актовый зал" onerror="this.style.background='#1A4EBF'">
+          <div class="pcard-tag" data-ru="Мероприятия" data-kz="Іс-шаралар">Мероприятия</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-meta">
+            <span>🕐 <span data-ru="8:00 – 19:30" data-kz="8:00 – 19:30">8:00 – 19:30</span></span>
+            <span>📅 <span data-ru="Пн – Пт" data-kz="Дс – Жм">Пн – Пт</span></span>
+          </div>
+          <div class="pcard-title" data-ru="Актовый зал" data-kz="Актовый зал">Актовый зал</div>
+          <div class="pcard-desc" data-ru="Торжественные линейки, концерты, театральные постановки и праздники для всей школы."
+               data-kz="Салтанатты тізбелер, концерттер, театр қойылымдары және бүкіл мектеп мейрамдары.">
+            Торжественные линейки, концерты, театральные постановки и праздники для всей школы.
+          </div>
+          <a href="#contact" class="btn-card" data-ru="Узнать больше →" data-kz="Толығырақ →">Узнать больше →</a>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-1">
+        <div class="pcard-img">
+          <img src="2.jpg" alt="Учебный класс" onerror="this.style.background='#4DC8F5'">
+          <div class="pcard-tag" data-ru="Учёба" data-kz="Оқу">Учёба</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-meta">
+            <span>🕐 <span data-ru="8:00 – 16:00" data-kz="8:00 – 16:00">8:00 – 16:00</span></span>
+            <span>📅 <span data-ru="Пн – Пт" data-kz="Дс – Жм">Пн – Пт</span></span>
+          </div>
+          <div class="pcard-title" data-ru="Учебные классы" data-kz="Оқу сыныптары">Учебные классы</div>
+          <div class="pcard-desc" data-ru="Светлые современные классы с проекторами, зелёными растениями и уютной атмосферой для учёбы."
+               data-kz="Жобалар, жасыл өсімдіктер мен оқуға жайлы атмосферасы бар жарқын заманауи сыныптар.">
+            Светлые современные классы с проекторами, зелёными растениями и уютной атмосферой для учёбы.
+          </div>
+          <a href="#contact" class="btn-card" data-ru="Узнать больше →" data-kz="Толығырақ →">Узнать больше →</a>
+        </div>
+      </div>
+
+      <div class="pcard reveal reveal-delay-2">
+        <div class="pcard-img">
+          <img src="5.jpg" alt="Безопасность" onerror="this.style.background='#F5A623'">
+          <div class="pcard-tag" data-ru="Безопасность" data-kz="Қауіпсіздік">Безопасность</div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-meta">
+            <span>🛡️ <span data-ru="24/7" data-kz="24/7">24/7</span></span>
+            <span>📅 <span data-ru="Каждый день" data-kz="Күн сайын">Каждый день</span></span>
+          </div>
+          <div class="pcard-title" data-ru="Безопасная школа" data-kz="Қауіпсіз мектеп">Безопасная школа</div>
+          <div class="pcard-desc" data-ru="Современные электронные турникеты, видеонаблюдение и дежурные учителя — ваш ребёнок в безопасности."
+               data-kz="Заманауи электронды турникеттер, бейнебақылау және кезекші мұғалімдер — сіздің балаңыз қауіпсіз.">
+            Современные электронные турникеты, видеонаблюдение и дежурные учителя — ваш ребёнок в безопасности.
+          </div>
+          <a href="#contact" class="btn-card" data-ru="Узнать больше →" data-kz="Толығырақ →">Узнать больше →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;margin-top:-1px">
+    <path d="M0,60 C360,20 1080,60 1440,20 L1440,60 L0,60 Z" fill="#1A4EBF"/>
+    <path d="M0,60 C360,20 1080,60 1440,20 L1440,0 L0,0 Z" fill="white"/>
+  </svg>
+</section>
+
+<!-- DIRECTOR -->
+<section class="director-section" id="director">
+  <div class="director-inner">
+    <div class="director-photo-wrap reveal">
+      <div class="director-photo">
+        <img src="7.jpg" alt="Директор" onerror="this.style.background='#1A4EBF';this.style.height='400px'">
+      </div>
+      <div class="director-stars">🏆</div>
+    </div>
+    <div class="director-content reveal reveal-delay-1">
+      <div class="eyebrow" data-ru="Руководство" data-kz="Басшылық">Руководство</div>
+      <div class="director-name">Жанайдаров Жасұлан Төремұратұлы</div>
+      <div class="director-role" data-ru="Директор школы №64" data-kz="№64 мектеп директоры">Директор школы №64</div>
+      <p class="director-quote"
+         data-ru="«Наша школа — это не просто учебное заведение, это место, где каждый ребёнок раскрывает свой потенциал, учится мыслить, творить и стремиться к лучшему.»"
+         data-kz="«Біздің мектебіміз жай оқу орны ғана емес, бұл — әрбір баланың өз әлеуетін ашып, ойлауға, шығармашылыққа және жақсылыққа ұмтылуды үйренетін орын.»">
+        «Наша школа — это не просто учебное заведение, это место, где каждый ребёнок раскрывает свой потенциал, учится мыслить, творить и стремиться к лучшему.»
+      </p>
+      <div class="reception-box">
+        <div class="reception-row">
+          <span class="icon">📅</span>
+          <span data-ru="Приём граждан: <strong>Четверг</strong>" data-kz="Азаматтар қабылдау: <strong>Бейсенбі</strong>">Приём граждан: <strong>Четверг</strong></span>
+        </div>
+        <div class="reception-row">
+          <span class="icon">🕘</span>
+          <span><strong>09:00–12:00</strong>&nbsp; и &nbsp;<strong>14:00–17:00</strong></span>
+        </div>
+        <div class="reception-row">
+          <span class="icon">📞</span>
+          <span><strong>8 (7132) 73-04-06</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-eyebrow-centered" data-ru="Наша жизнь в фотографиях" data-kz="Суреттердегі біздің өміріміз">Наша жизнь в фотографиях</div>
+    <h2 class="section-title-centered" data-ru="Фотогалерея школы" data-kz="Мектептің фотогалереясы">Фотогалерея школы</h2>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gitem g1">
+      <img src="1.jpg" alt="Линейка" onerror="this.style.background='#1A4EBF'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Торжественная линейка" data-kz="Салтанатты тізбек">Торжественная линейка</span></div>
+    </div>
+    <div class="gitem g2">
+      <img src="2.jpg" alt="Класс" onerror="this.style.background='#4DC8F5'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Учебный класс" data-kz="Оқу сынып">Учебный класс</span></div>
+    </div>
+    <div class="gitem g3">
+      <img src="3.jpg" alt="Актовый зал" onerror="this.style.background='#F5A623'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Актовый зал" data-kz="Актовый зал">Актовый зал</span></div>
+    </div>
+    <div class="gitem g4">
+      <img src="5.jpg" alt="Безопасность" onerror="this.style.background='#0D2E8A'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Безопасная школа" data-kz="Қауіпсіз мектеп">Безопасная школа</span></div>
+    </div>
+    <div class="gitem g5">
+      <img src="8.jpg" alt="Гимн" onerror="this.style.background='#1A4EBF'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Гимн Казахстана" data-kz="Қазақстан Гимні">Гимн Казахстана</span></div>
+    </div>
+    <div class="gitem g6">
+      <img src="4.jpg" alt="Здание" onerror="this.style.background='#4DC8F5'">
+      <div class="gitem-overlay"><span class="gitem-label" data-ru="Здание школы ночью" data-kz="Мектеп ғимараты түнде">Здание школы ночью</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIFORM -->
+<section class="uniform-section">
+  <div class="uniform-inner">
+    <div class="uniform-photo reveal">
+      <img src="6.jpg" alt="Форма школы №64" style="height:100%;min-height:500px;" onerror="this.style.background='#1A4EBF'">
+    </div>
+    <div class="uniform-text reveal reveal-delay-1">
+      <div class="eyebrow" data-ru="Школьная форма" data-kz="Мектеп формасы">Школьная форма</div>
+      <h2 data-ru="Единая форма — единая команда" data-kz="Бірыңғай форма — бірыңғай команда">Единая форма — единая команда</h2>
+      <p data-ru="Ученики школы №64 носят единую тёмно-синюю форму. Это воспитывает дисциплину, командный дух и чувство принадлежности к дружной школьной семье."
+         data-kz="№64 мектебінің оқушылары бірыңғай қою көк форма киеді. Бұл тәртіпті, командалық рухты және достық мектеп отбасына тиесілілік сезімін тәрбиелейді.">
+        Ученики школы №64 носят единую тёмно-синюю форму. Это воспитывает дисциплину, командный дух и чувство принадлежности к дружной школьной семье.
+      </p>
+      <p data-ru="Мальчики: тёмно-синий костюм, белая рубашка, галстук. Девочки: тёмно-синий сарафан, белая блузка, белые банты."
+         data-kz="Ұлдар: қою көк костюм, ақ жейде, галстук. Қыздар: қою көк сарафан, ақ блузка, ақ бантики.">
+        Мальчики: тёмно-синий костюм, белая рубашка, галстук. Девочки: тёмно-синий сарафан, белая блузка, белые банты.
+      </p>
+      <div class="uniform-chips">
+        <span class="chip" data-ru="👔 Тёмно-синий" data-kz="👔 Қою көк">👔 Тёмно-синий</span>
+        <span class="chip" data-ru="👗 Сарафан" data-kz="👗 Сарафан">👗 Сарафан</span>
+        <span class="chip" data-ru="🎀 Белые банты" data-kz="🎀 Ақ бантики">🎀 Белые банты</span>
+        <span class="chip" data-ru="👔 Галстук" data-kz="👔 Галстук">👔 Галстук</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="security-section">
+  <div class="security-inner">
+    <div class="security-photo reveal">
+      <img src="5.jpg" alt="Безопасность" onerror="this.style.background='#4DC8F5'">
+    </div>
+    <div class="security-text reveal reveal-delay-1">
+      <div class="eyebrow" data-ru="Безопасность" data-kz="Қауіпсіздік">Безопасность</div>
+      <h2 data-ru="Ваш ребёнок под надёжной защитой" data-kz="Сіздің балаңыз сенімді қорғауда">Ваш ребёнок под надёжной защитой</h2>
+      <p data-ru="В школе установлены современные турникеты с электронными пропусками, СКУД-система и круглосуточное видеонаблюдение. Дежурные учителя и охрана обеспечивают полную безопасность каждый день."
+         data-kz="Мектепте электронды өткізу рұқсаттары бар заманауи турникеттер, СКУД жүйесі және тәулік бойы бейнебақылау орнатылған. Кезекші мұғалімдер мен күзет күн сайын толық қауіпсіздікті қамтамасыз етеді.">
+        В школе установлены современные турникеты с электронными пропусками, СКУД-система и круглосуточное видеонаблюдение. Дежурные учителя и охрана обеспечивают полную безопасность каждый день.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-eyebrow-centered" data-ru="Связаться с нами" data-kz="Бізбен байланысу">Связаться с нами</div>
+      <h2 class="section-title-centered" data-ru="Мы всегда рады новым ученикам!" data-kz="Біз әрқашан жаңа оқушыларға қуаныштымыз!">Мы всегда рады новым ученикам!</h2>
+    </div>
+    <div class="contact-cards">
+      <div class="ccard reveal">
+        <div class="ccard-icon">📍</div>
+        <div class="ccard-label" data-ru="Адрес" data-kz="Мекенжай">Адрес</div>
+        <div class="ccard-value" data-ru="проспект Тауелсиздик, 4а, м-н Алтын Орда, Актобе" data-kz="Тәуелсіздік дан., 4а, Алтын Орда, Ақтөбе">проспект Тауелсиздик, 4а<br>м-н Алтын Орда, Актобе</div>
+      </div>
+      <div class="ccard reveal reveal-delay-1">
+        <div class="ccard-icon">📞</div>
+        <div class="ccard-label" data-ru="Телефон" data-kz="Телефон">Телефон</div>
+        <div class="ccard-value gold">+7 (7132)<br>73-04-06</div>
+      </div>
+      <div class="ccard reveal reveal-delay-2">
+        <div class="ccard-icon">🕐</div>
+        <div class="ccard-label" data-ru="Режим работы" data-kz="Жұмыс режимі">Режим работы</div>
+        <div class="ccard-value" data-ru="Пн–Пт: 8:00–19:30" data-kz="Дс–Жм: 8:00–19:30">Пн–Пт<br>8:00–19:30</div>
+      </div>
+      <div class="ccard reveal reveal-delay-3">
+        <div class="ccard-icon">🚶</div>
+        <div class="ccard-label" data-ru="Транспорт" data-kz="Көлік">Транспорт</div>
+        <div class="ccard-value" data-ru="Золотой квартал — 6 мин пешком" data-kz="Алтын квартал — жаяу 6 мин">Золотой квартал<br>6 мин пешком</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <span data-ru="ГКУ «Школа №64 им. У.Кулымбетова»" data-kz="«У.Күлімбетов атындағы №64 мектебі» КММ">ГКУ «Школа №64 им. У.Кулымбетова»</span> · Актобе, Казахстан
+</footer>
+
+<script>
+// ── LANGUAGE ──
+const translations = {
+  ru: {}, kz: {}
+};
+let currentLang = 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── NAV ACTIVE ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 20) {
+    nav.style.boxShadow = '0 4px 30px rgba(26,78,191,.18)';
+  }
+});
+</script>
+</body>
+</html>
